@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Short It — URL Shortener</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Short It</h1>
+      <span class="subtitle">URL Shortener</span>
+    </div>
+    <span id="host-label" class="host-label mono">localhost:8080</span>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <div class="card-header">
+        <h2>Shorten a URL</h2>
+        <p>Enter a long HTTP or HTTPS link to generate a 6-character short URL.</p>
+      </div>
+
+      <form id="shorten-form" class="row-form">
+        <input id="long-url" type="url" placeholder="https://example.com/very/long/path" required />
+        <button type="submit" class="btn-primary">Short It</button>
+      </form>
+
+      <div id="result-box" class="result-box hidden">
+        <div class="result-meta">
+          <span class="label">Short URL</span>
+          <span id="result-code" class="code-tag mono"></span>
+        </div>
+        <div class="result-actions">
+          <a id="short-link" href="#" target="_blank" rel="noopener noreferrer" class="short-link mono"></a>
+          <div class="btn-group">
+            <button type="button" id="copy-btn" class="btn-secondary">Copy</button>
+            <button type="button" id="check-stats-btn" class="btn-secondary">Stats</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="error-box" class="error-box hidden"></div>
+    </section>
+
+    <div class="grid-two">
+      <section class="card">
+        <div class="card-header row-between">
+          <div>
+            <h2>Click Stats</h2>
+            <p>Look up total redirects for any short code.</p>
+          </div>
+          <button type="button" id="refresh-stats" class="btn-secondary">Refresh</button>
+        </div>
+
+        <form id="stats-form" class="row-form">
+          <input id="stats-code" type="text" placeholder="Enter 6-char code" required />
+          <button type="submit" class="btn-secondary">Check</button>
+        </form>
+
+        <div id="stats-view" class="stats-box">
+          <span class="muted">No code selected yet.</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header row-between">
+          <div>
+            <h2>Recent Links</h2>
+            <p>Saved locally in your browser.</p>
+          </div>
+          <button type="button" id="clear-history" class="btn-secondary">Clear</button>
+        </div>
+
+        <div id="history-list" class="history-list">
+          <span class="muted">No links shortened yet.</span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
